@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Creator's Toolkit</title>
+    <!-- Load Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Link to external custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Load Lucide Icons for aesthetic icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-gray-900/90 backdrop-blur-sm shadow-xl border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Site Title -->
+            <a href="#" class="text-2xl font-bold text-indigo-400 tracking-wider flex items-center">
+                <i data-lucide="zap" class="w-6 h-6 mr-2 text-indigo-500"></i>
+                
+                Creator<span class="text-gray-100">Hub</span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#hero" class="text-gray-300 hover:text-indigo-400 transition duration-300">Home</a>
+                <a href="#assets" class="text-gray-300 hover:text-indigo-400 transition duration-300">Assets</a>
+                <a href="#tutorials" class="text-gray-300 hover:text-indigo-400 transition duration-300">Learn</a>
+                <a href="#about" class="text-gray-300 hover:text-indigo-400 transition duration-300">About</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Hamburger) -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-300 hover:text-indigo-400 p-2 rounded-lg transition duration-300" aria-label="Toggle menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <nav id="mobile-menu" class="hidden md:hidden bg-gray-800/95 border-t border-gray-700">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col items-start">
+                <a href="#hero" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-indigo-400 w-full transition duration-300">Home</a>
+                <a href="#assets" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-indigo-400 w-full transition duration-300">Assets</a>
+                <a href="#tutorials" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-indigo-400 w-full transition duration-300">Learn</a>
+                <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:bg-gray-700 hover:text-indigo-400 w-full transition duration-300">About</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        
+        <!-- 1. Hero Section -->
+        <section id="hero" class="py-20 md:py-32 text-center bg-gray-900">
+            <div class="max-w-4xl mx-auto px-4">
+                <h1 class="text-5xl md:text-7xl font-extrabold mb-4 leading-tight">
+                    Your <span class="text-indigo-400">Digital Toolkit</span>. Zero Cost.
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Access premium SFX, no-copyright music, visual assets, and pro tutorials to elevate your content instantly.
+                </p>
+                <a id="cta-button" href="#assets" class="inline-flex items-center justify-center px-8 py-4 border border-transparent text-lg font-bold rounded-full text-white bg-indigo-600 hover:bg-indigo-700 transition duration-300 transform hover:scale-105 shadow-2xl shadow-indigo-500/50">
+                    Explore The Library 
+                    <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. Asset Library Section (Tabbed Content) -->
+        <section id="assets" class="py-16 md:py-24 bg-gray-900 border-t border-gray-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12">The <span class="text-indigo-400">Creator's Vault</span></h2>
+                
+                <!-- Search Bar -->
+                <div class="mb-10 max-w-3xl mx-auto">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                        <input type="text" id="search-input" placeholder="Search for 'Whoosh SFX', 'Lo-Fi BGM', or 'Green Screen'..." class="w-full py-3 pl-10 pr-4 bg-gray-800 border border-gray-700 rounded-xl text-gray-100 placeholder-gray-400 focus:ring-indigo-500 focus:border-indigo-500 transition duration-200 shadow-lg">
+                    </div>
+                </div>
+
+                <!-- Tabs Navigation -->
+                <div class="flex flex-wrap justify-center space-x-4 md:space-x-8 border-b border-gray-700 mb-8">
+                    <button class="tab-button active text-gray-400 hover:text-gray-100 px-4 py-3 text-lg font-medium transition duration-300" data-tab="sfx">
+                        <i data-lucide="volume-2" class="w-5 h-5 inline-block mr-2"></i> SFX Library
+                    </button>
+                    <button class="tab-button text-gray-400 hover:text-gray-100 px-4 py-3 text-lg font-medium transition duration-300" data-tab="bgm">
+                        <i data-lucide="music" class="w-5 h-5 inline-block mr-2"></i> BGM Tracks
+                    </button>
+                    <button class="tab-button text-gray-400 hover:text-gray-100 px-4 py-3 text-lg font-medium transition duration-300" data-tab="visuals">
+                        <i data-lucide="sparkles" class="w-5 h-5 inline-block mr-2"></i> Visual Assets
+                    </button>
+                    <button class="tab-button text-gray-400 hover:text-gray-100 px-4 py-3 text-lg font-medium transition duration-300" data-tab="editing">
+                        <i data-lucide="layers" class="w-5 h-5 inline-block mr-2"></i> Editing Resources
+                    </button>
+                </div>
+
+                <!-- Tab Content Containers -->
+                <div id="asset-content">
+                    
+                    <!-- SFX Tab Content -->
+                    <div id="sfx" class="tab-pane grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JS -->
+                    </div>
+
+                    <!-- BGM Tab Content -->
+                    <div id="bgm" class="tab-pane hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JS -->
+                    </div>
+
+                    <!-- Visual Assets Tab Content -->
+                    <div id="visuals" class="tab-pane hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JS -->
+                    </div>
+
+                    <!-- Editing Resources Tab Content -->
+                    <div id="editing" class="tab-pane hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Content will be populated by JS -->
+                    </div>
+
+                    <!-- No Results Message -->
+                    <div id="no-results" class="hidden text-center py-12">
+                        <i data-lucide="package-x" class="w-16 h-16 text-gray-600 mx-auto mb-4"></i>
+                        <p class="text-xl text-gray-500">No assets found matching your search term.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Tutorials Section -->
+        <section id="tutorials" class="py-16 md:py-24 bg-gray-800 border-t border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-bold text-center mb-12">Level Up Your Skills: <span class="text-indigo-400">Pro Tutorials</span></h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Tutorial Card 1 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl transition duration-300 hover:ring-2 ring-indigo-500">
+                        <div class="video-container">
+                            <!-- Placeholder YouTube Embed - Must be a valid ID -->
+                            <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-400">Mastering Color Grading (DaVinci Resolve)</h3>
+                            <p class="text-gray-400 mb-4 text-sm">A deep dive into node structures, color wheels, and creating cinematic looks in minutes.</p>
+                            <span class="inline-block bg-indigo-900 text-indigo-300 text-xs px-3 py-1 rounded-full">Advanced</span>
+                            <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" class="block mt-4 text-indigo-400 hover:text-indigo-300 font-medium transition duration-300">Watch Now &rarr;</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Tutorial Card 2 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl transition duration-300 hover:ring-2 ring-indigo-500">
+                        <div class="video-container">
+                             <!-- Placeholder YouTube Embed - Must be a valid ID -->
+                            <iframe src="https://www.youtube.com/embed/l592d3vR53M?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-400">Smooth Transitions for Beginners (Premiere Pro)</h3>
+                            <p class="text-gray-400 mb-4 text-sm">Learn 5 essential, professional-looking transitions that don't require external plugins.</p>
+                            <span class="inline-block bg-indigo-900 text-indigo-300 text-xs px-3 py-1 rounded-full">Beginner</span>
+                            <a href="https://www.youtube.com/watch?v=l592d3vR53M" target="_blank" class="block mt-4 text-indigo-400 hover:text-indigo-300 font-medium transition duration-300">Watch Now &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Tutorial Card 3 -->
+                    <div class="bg-gray-900 rounded-xl overflow-hidden shadow-2xl transition duration-300 hover:ring-2 ring-indigo-500">
+                        <div class="video-container">
+                             <!-- Placeholder YouTube Embed - Must be a valid ID -->
+                            <iframe src="https://www.youtube.com/embed/k85zM5fC22E?controls=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2 text-indigo-400">Creating Animated Text Effects (After Effects)</h3>
+                            <p class="text-gray-400 mb-4 text-sm">Step-by-step guide to making dynamic, kinetic typography for your video projects.</p>
+                            <span class="inline-block bg-indigo-900 text-indigo-300 text-xs px-3 py-1 rounded-full">Intermediate</span>
+                            <a href="https://www.youtube.com/watch?v=k85zM5fC22E" target="_blank" class="block mt-4 text-indigo-400 hover:text-indigo-300 font-medium transition duration-300">Watch Now &rarr;</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-gray-900 border-t border-gray-800 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-gray-500">
+            <p class="text-sm">&copy; 2025 CreatorHub. All Assets are provided for free under Creative Commons (CC0) licensing. Music is No-Copyright (NCS).</p>
+            <p class="mt-2 text-xs">Built with Tailwind CSS for rapid development and responsiveness.</p>
+        </div>
+    </footer>
+
+    <!-- Link to external JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

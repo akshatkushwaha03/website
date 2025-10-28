@@ -1,0 +1,75 @@
+/* Custom Tailwind Configuration & Global Styles */
+:root {
+    --color-primary: #111827; /* Dark Gray / Near Black */
+    --color-secondary: #1f2937; /* Slightly Lighter Dark Gray */
+    --color-accent: #6366f1; /* Indigo 500 - Vibrant Blue/Purple */
+    --color-text-light: #e5e7eb; /* Gray 200 */
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for aesthetics on dark theme */
+body::-webkit-scrollbar {
+    width: 8px;
+}
+body::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent);
+    border-radius: 10px;
+}
+body::-webkit-scrollbar-track {
+    background-color: var(--color-secondary);
+}
+
+/* Keyframes for subtle glow effect */
+@keyframes subtle-glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(99, 102, 241, 0.4); }
+    50% { box-shadow: 0 0 15px rgba(99, 102, 241, 0.7); }
+}
+
+/* Apply glow to the Hero CTA button */
+#cta-button {
+    animation: subtle-glow 3s infinite alternate;
+}
+
+/* Style for the active tab indicator */
+.tab-button.active {
+    color: white;
+    border-bottom: 2px solid var(--color-accent);
+    position: relative;
+}
+.tab-button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+}
+
+/* Responsive tutorial embed fix */
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 0.5rem;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
